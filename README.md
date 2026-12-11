@@ -142,7 +142,7 @@ cp .env.example .env             # Windows: copy .env.example .env
 >
 > **Windows note:** on Python 3.12 import `torch` *before* `scipy` / `scikit-learn` to avoid a `c10.dll` load conflict.
 
-**Data layout.** Put the downloaded POLCOVID files (images plus `metadata_COVID.tsv` and `metadata_NORMAL.tsv`) under `data/polcovid/raw/`. Do not commit datasets, model weights or credentials.
+**Data layout.** Put the images under `data/polcovid/raw/` and `metadata_COVID.tsv` / `metadata_NORMAL.tsv` under `data/polcovid/metadata/`. Do not commit datasets, model weights or credentials.
 
 ## Reproducing the pipeline
 
@@ -180,7 +180,8 @@ Rules this repo follows, and you should too: never use the test set to choose a 
 ```bash
 python src/inference/predict_hybrid.py \
   --image path/to/xray.dcm --age 54 --sex Male --smoke No \
-  --fusion-model feature_level_fusion
+  --fusion-model feature_level_fusion \
+  --config configs/config_official.yaml
 ```
 
 ## Medora PulmoCare web app
