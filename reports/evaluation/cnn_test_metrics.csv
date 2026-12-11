@@ -1,0 +1,2 @@
+model,accuracy,precision,recall_sensitivity,specificity,f1,roc_auc,true_negative,false_positive,false_negative,true_positive
+Image-only CNN,0.9146757679180887,0.8672985781990521,0.8926829268292683,0.926509186351706,0.8798076923076923,0.9696370270789322,353,28,22,183

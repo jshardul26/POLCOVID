@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Services | Medora PulmoCare{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="page-header position-relative">
+        <img class="w-100 h-100" src="{{ url_for('static', filename='img/carousel-2.jpg') }}" alt="Pulmonary screening services header">
+        <div class="page-header-inner py-5 px-3">
+            <div class="container">
+                <h1 id="main-content" tabindex="-1" class="display-1 mb-4 text-white animated slideInDown">Services</h1>
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a class="text-white" href="{{ url_for('index') }}">Home</a></li>
+                        <li class="breadcrumb-item text-primary active" aria-current="page">Services</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid bg-light py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5 wow fadeIn" data-wow-delay="0.2s">
+            <p class="section-label">Our Services</p>
+            <h2 class="display-5 mb-3">Focused respiratory diagnostics for every stage of triage.</h2>
+            <p class="text-muted mx-auto mb-0" style="max-width: 680px;">Fast digital screening tools designed for clinics, radiology desks, and patients seeking rapid clarity.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4"><i class="fa-solid fa-x-ray fa-2x" aria-hidden="true"></i></div>
+                    <h3 class="h5">Chest X-Ray Screening</h3>
+                    <p>Rapid assessment of thoracic radiographs to screen for patterns associated with COVID-19 pneumonia.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Start screening <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4"><i class="fa-solid fa-lungs fa-2x" aria-hidden="true"></i></div>
+                    <h3 class="h5">Visual Lung Attention Maps</h3>
+                    <p>Highlights key regions inside the lungs to help clinicians visually inspect AI findings.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Try heatmap view <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4"><i class="fa-solid fa-clipboard-user fa-2x" aria-hidden="true"></i></div>
+                    <h3 class="h5">Clinical Risk Profiling</h3>
+                    <p>Integrates patient age, sex, and smoking history with radiographic patterns in one unified score.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Run assessment <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4"><i class="fa-solid fa-file-medical fa-2x" aria-hidden="true"></i></div>
+                    <h3 class="h5">Direct DICOM Upload</h3>
+                    <p>Supports native hospital DICOM (.dcm) scans as well as standard JPEG and PNG radiographs.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Upload scan <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4"><i class="fa-solid fa-stethoscope fa-2x" aria-hidden="true"></i></div>
+                    <h3 class="h5">Rapid Triage Guidance</h3>
+                    <p>Actionable next-step recommendations to help coordinate physician review and PCR confirmation.</p>
+                    <a href="{{ url_for('contact_page') }}" class="fw-bold text-primary">Speak with us <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4"><i class="fa-solid fa-user-shield fa-2x" aria-hidden="true"></i></div>
+                    <h3 class="h5">Zero-Retention Privacy</h3>
+                    <p>Uploaded medical images are analyzed in memory and discarded immediately after results are generated.</p>
+                    <a href="{{ url_for('about_page') }}" class="fw-bold text-primary">Learn more <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

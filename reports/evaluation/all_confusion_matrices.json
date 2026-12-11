@@ -1,0 +1,258 @@
+{
+  "Logistic Regression*": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        287,
+        94
+      ],
+      [
+        86,
+        119
+      ]
+    ]
+  },
+  "Decision Tree": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        324,
+        57
+      ],
+      [
+        109,
+        96
+      ]
+    ]
+  },
+  "Random Forest*": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        305,
+        76
+      ],
+      [
+        97,
+        108
+      ]
+    ]
+  },
+  "Gradient Boosting": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        360,
+        21
+      ],
+      [
+        145,
+        60
+      ]
+    ]
+  },
+  "AdaBoost*": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        360,
+        21
+      ],
+      [
+        151,
+        54
+      ]
+    ]
+  },
+  "XGBoost": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        306,
+        75
+      ],
+      [
+        95,
+        110
+      ]
+    ]
+  },
+  "Metadata MLP*": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        357,
+        24
+      ],
+      [
+        140,
+        65
+      ]
+    ]
+  },
+  "CNN (ResNet-18)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        353,
+        28
+      ],
+      [
+        22,
+        183
+      ]
+    ]
+  },
+  "Multimodal NN (Existing)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        355,
+        26
+      ],
+      [
+        24,
+        181
+      ]
+    ]
+  },
+  "Hybrid-1: Late Fusion Blend (t=0.50)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        363,
+        18
+      ],
+      [
+        33,
+        172
+      ]
+    ]
+  },
+  "Hybrid-1: Late Fusion Blend (t=0.44)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        361,
+        20
+      ],
+      [
+        27,
+        178
+      ]
+    ]
+  },
+  "Hybrid-2: Gated Logit Fusion (t=0.50)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        359,
+        22
+      ],
+      [
+        23,
+        182
+      ]
+    ]
+  },
+  "Hybrid-2: Gated Logit Fusion (t=0.52)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        359,
+        22
+      ],
+      [
+        25,
+        180
+      ]
+    ]
+  },
+  "Hybrid-3: Stacking Meta-Learner (t=0.50) [BEST]": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        359,
+        22
+      ],
+      [
+        22,
+        183
+      ]
+    ]
+  },
+  "Hybrid-4: Feature-Level Fusion (t=0.50)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        352,
+        29
+      ],
+      [
+        20,
+        185
+      ]
+    ]
+  },
+  "Hybrid-4: Feature-Level Fusion (t=0.60)": {
+    "labels": [
+      "NORMAL (0)",
+      "COVID-19 (1)"
+    ],
+    "matrix": [
+      [
+        361,
+        20
+      ],
+      [
+        27,
+        178
+      ]
+    ]
+  }
+}

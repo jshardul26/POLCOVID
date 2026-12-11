@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}About Us | Medora PulmoCare{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="page-header position-relative">
+        <img class="w-100 h-100" src="{{ url_for('static', filename='img/carousel-1.jpg') }}" alt="Medora PulmoCare respiratory care header">
+        <div class="page-header-inner py-5 px-3">
+            <div class="container">
+                <h1 id="main-content" tabindex="-1" class="display-1 mb-4 text-white animated slideInDown">About Us</h1>
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a class="text-white" href="{{ url_for('index') }}">Home</a></li>
+                        <li class="breadcrumb-item text-primary active" aria-current="page">About</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="position-relative wow fadeIn" data-wow-delay="0.2s">
+                    <img class="img-fluid rounded w-100" src="{{ url_for('static', filename='img/about.jpg') }}" alt="Pulmonology physician reviewing scan">
+                    <div class="position-absolute end-0 bottom-0 rounded bg-primary text-center text-white p-4 mb-4 me-n3">
+                        <div class="h1 text-white mb-0">24/7</div>
+                        <span>Digital Screening</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.4s">
+                <p class="section-label">About Medora PulmoCare</p>
+                <h2 class="display-5 mb-4">Clarity-first respiratory triage built for real people.</h2>
+                <p>Medora PulmoCare combines digital chest radiography with key patient details to help clinics and patients get rapid, interpretable respiratory screening results.</p>
+                <p>Every scan produces both an automated screening score and a highlighted lung attention map, designed to support timely medical consultations and confirmatory testing.</p>
+
+                <ul class="list-unstyled mb-4">
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Instant analysis of DICOM, JPEG, and PNG chest X-rays</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Visual lung attention overlays for transparent review</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Considers patient age, sex, and smoking background</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Decision-support guidance aligned with clinical care</li>
+                </ul>
+
+                <a href="{{ url_for('screening_page') }}" class="btn btn-primary">Start Chest X-Ray Screening</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

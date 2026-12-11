@@ -1,0 +1,259 @@
+/* PulmoFusion AI extensions layered cleanly over Medora Bootstrap 5 theme */
+
+/* Accessible visually-hidden + skip link pattern */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100000;
+    padding: 0.75rem 1.25rem;
+    background: #0F172A;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #3B82F6;
+    outline-offset: 2px;
+}
+
+/* Research disclaimer banner */
+.research-banner {
+    background: #0F172A;
+    color: #CBD5E1;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.research-banner strong {
+    color: #60A5FA;
+}
+
+/* Validation after user interaction */
+.form-hint {
+    display: block;
+    color: #64748B;
+    font-size: 0.82rem;
+    margin-bottom: 0.3rem;
+}
+
+.error-msg {
+    display: none;
+    color: #B91C1C;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    font-weight: 500;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+    border-color: #DC2626;
+    background-color: #FEF2F2;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+    display: block;
+}
+
+:is(input, select, textarea):is(:user-valid, .user-valid-fallback):not([type="file"]) {
+    border-color: #16A34A;
+}
+
+/* Form tap targets & contrast */
+.workbench-form .form-control,
+.workbench-form .form-select,
+.workbench-form .btn {
+    min-height: 48px;
+}
+
+.workbench-form .form-label {
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 0.25rem;
+}
+
+/* Responsive tables with sticky headers & @container mobile cards */
+.table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(620px, 78vh);
+    container-type: inline-size;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.pf-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 0;
+    font-size: 0.92rem;
+}
+
+.pf-table caption {
+    caption-side: top;
+    padding: 0.9rem 1.1rem;
+    font-weight: 700;
+    color: #0F172A;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.pf-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-weight: 700;
+    padding: 0.85rem 0.9rem;
+    white-space: nowrap;
+    border-bottom: 2px solid #1E293B;
+}
+
+.pf-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: #fff;
+    font-weight: 700;
+    color: #0F172A;
+    white-space: nowrap;
+}
+
+.pf-table th,
+.pf-table td {
+    padding: 0.72rem 0.9rem;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: middle;
+}
+
+.pf-table tbody tr:hover th,
+.pf-table tbody tr:hover td {
+    background: #F1F5F9;
+}
+
+.pf-table tbody tr.row-best th,
+.pf-table tbody tr.row-best td {
+    background: #EFF6FF;
+}
+
+.pf-table tbody tr.row-cnn th,
+.pf-table tbody tr.row-cnn td {
+    background: #F8FAFC;
+}
+
+@container (width < 680px) {
+    .pf-table,
+    .pf-table thead,
+    .pf-table tbody,
+    .pf-table tr,
+    .pf-table th,
+    .pf-table td {
+        display: block;
+    }
+
+    .pf-table thead {
+        display: none;
+    }
+
+    .pf-table tbody tr {
+        margin: 0.75rem;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .pf-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: #0F172A;
+        color: #fff;
+    }
+
+    .pf-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.55rem 0.9rem;
+    }
+
+    .pf-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #475569;
+    }
+}
+
+/* Live Prediction Result Panels */
+.cxr-frame {
+    background: #0F172A;
+    border-radius: 12px;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.cxr-frame img {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #020617;
+}
+
+.prob-bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+}
+
+.prob-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.badge-covid {
+    background: #DC2626;
+    color: #fff;
+}
+
+.badge-normal {
+    background: #059669;
+    color: #fff;
+}
+
+.metric-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: rgba(59, 130, 246, 0.12);
+    color: #1D4ED8;
+}
+
+.hero-img-filter {
+    filter: brightness(0.75);
+    max-height: 760px;
+    object-fit: cover;
+}

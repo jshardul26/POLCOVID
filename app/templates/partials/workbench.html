@@ -1,0 +1,101 @@
+<div class="row g-5 align-items-start">
+    <div class="col-lg-5 wow fadeIn" data-wow-delay="0.2s">
+        <p class="section-label">Respiratory Screening</p>
+        <h2 class="display-5 text-white mb-3">Upload a Chest X-Ray for Instant Assessment.</h2>
+        <p class="text-white-50">Provide a digital chest radiograph alongside basic patient details to receive an automated COVID-19 screening result and visual lung attention map within seconds.</p>
+
+        {% if samples %}
+        <div class="mt-4">
+            <h3 class="h6 text-uppercase text-white fw-bold mb-3">Quick Demo Radiographs</h3>
+            <div class="d-flex flex-wrap gap-2">
+                {% for s in samples[:4] %}
+                <button type="button" class="btn btn-sm btn-outline-light" data-sample-json='{{ s | tojson }}'>
+                    {{ s.display_label }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="text-white-50 mt-4">
+            <p class="mb-2"><i class="fa-solid fa-file-medical text-primary me-2" aria-hidden="true"></i> Accepts standard DICOM (.dcm), JPEG, and PNG scans</p>
+            <p class="mb-2"><i class="fa-solid fa-eye text-primary me-2" aria-hidden="true"></i> Visualizes highlighted lung regions</p>
+            <p class="mb-0"><i class="fa-solid fa-lock text-primary me-2" aria-hidden="true"></i> Images are processed transiently and never stored</p>
+        </div>
+    </div>
+
+    <div class="col-lg-7 wow fadeIn" data-wow-delay="0.4s">
+        <div class="appointment-form workbench-form bg-white rounded p-4 p-md-5">
+            <form id="prediction-workbench-form" action="/api/predict" method="POST" enctype="multipart/form-data" aria-labelledby="workbench-form-title">
+                <h3 id="workbench-form-title" class="h4 mb-3">Chest X-Ray &amp; Patient Details</h3>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="cxr_file">Upload Chest X-Ray Image (.dcm, .jpg, .png)</label>
+                        <span id="file-hint" class="form-hint">Upload a radiograph file (up to 25 MB), or select a sample case below.</span>
+                        <input class="form-control" id="cxr_file" name="cxr_file" type="file" accept=".dcm,.jpg,.jpeg,.png" aria-describedby="file-hint">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="sample_id">Or Try a Sample Radiograph</label>
+                        <select class="form-select" id="sample_id" name="sample_id">
+                            <option value="">-- Select a sample case --</option>
+                            {% for s in samples %}
+                            <option value="{{ s.id }}" data-sample='{{ s | tojson }}' {% if loop.first %}selected{% endif %}>
+                                {{ s.display_label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="age">Patient Age (years)</label>
+                        <span id="age-hint" class="form-hint">Optional (1–120 years).</span>
+                        <input class="form-control" id="age" name="age" type="number" min="1" max="120" step="1"
+                               value="{{ samples[0].age if samples and samples[0].age is not none else '' }}"
+                               aria-describedby="age-hint" data-error="age-error">
+                        <div id="age-error" class="error-msg">Error: Enter an age between 1 and 120 years.</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="sex">Sex</label>
+                        <select class="form-select" id="sex" name="sex">
+                            <option value="Unknown" {% if samples and samples[0].sex == 'Unknown' %}selected{% endif %}>Prefer not to say / Unknown</option>
+                            <option value="Female" {% if samples and samples[0].sex == 'Female' %}selected{% endif %}>Female</option>
+                            <option value="Male" {% if samples and samples[0].sex == 'Male' %}selected{% endif %}>Male</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="smoke">Smoking History</label>
+                        <select class="form-select" id="smoke" name="smoke">
+                            <option value="Unknown" {% if samples and samples[0].smoke == 'Unknown' %}selected{% endif %}>Unknown</option>
+                            <option value="NO" {% if samples and samples[0].smoke == 'NO' %}selected{% endif %}>Non-smoker</option>
+                            <option value="YES" {% if samples and samples[0].smoke == 'YES' %}selected{% endif %}>Smoker</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="smoke_packyears">Smoking Pack-Years</label>
+                        <span id="pack-hint" class="form-hint">Optional cumulative exposure.</span>
+                        <input class="form-control" id="smoke_packyears" name="smoke_packyears" type="number" min="0" max="200" step="0.5"
+                               value="{{ samples[0].smoke_packyears if samples and samples[0].smoke_packyears is not none else '' }}"
+                               aria-describedby="pack-hint" data-error="pack-error">
+                        <div id="pack-error" class="error-msg">Error: Pack-years must be 0 or greater.</div>
+                    </div>
+
+                    <div class="col-12">
+                        <div id="workbench-error" class="alert alert-danger mb-0" role="alert" hidden></div>
+                    </div>
+
+                    <div class="col-12">
+                        <button id="predict-submit-btn" class="btn btn-primary w-100" type="submit">
+                            Run Screening Analysis <i class="fa-solid fa-stethoscope ms-2" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="prediction-results-card" hidden></div>
+    </div>
+</div>

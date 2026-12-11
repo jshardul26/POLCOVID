@@ -1,0 +1,40 @@
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Python and notebook artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Keep only CSV files from data; exclude images, raw files, TSV files, and other datasets
+data/**
+!data/**/
+!data/**/*.csv
+
+# Model artifacts
+models/checkpoints/
+models/weights/
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.keras
+*.onnx
+*.pkl
+*.pickle
+
+# Generated output and local tools
+logs/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

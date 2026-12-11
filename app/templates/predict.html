@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Chest X-Ray Screening | Medora PulmoCare{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="page-header position-relative">
+        <img class="w-100 h-100" src="{{ url_for('static', filename='img/carousel-1.jpg') }}" alt="Chest X-Ray screening header">
+        <div class="page-header-inner py-5 px-3">
+            <div class="container">
+                <h1 id="main-content" tabindex="-1" class="display-1 mb-4 text-white animated slideInDown">Chest X-Ray Screening</h1>
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a class="text-white" href="{{ url_for('index') }}">Home</a></li>
+                        <li class="breadcrumb-item text-primary active" aria-current="page">Screening</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="container-fluid appointment bg-dark py-5">
+    <div class="container py-5">
+        {% include "partials/workbench.html" %}
+    </div>
+</section>
+{% endblock %}

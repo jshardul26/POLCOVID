@@ -1,0 +1,118 @@
+{
+  "project": {
+    "name": "polcovid_hybrid_fusion_official_splits",
+    "seed": 42
+  },
+  "paths": {
+    "train_csv": "data/polcovid/splits_official/train.csv",
+    "validation_csv": "data/polcovid/splits_official/validation.csv",
+    "test_csv": "data/polcovid/splits_official/test.csv",
+    "cnn_checkpoint": "models/checkpoints/official/best_cnn_model.pt",
+    "multimodal_checkpoint": "models/checkpoints/official/best_multimodal_model.pt",
+    "baseline_checkpoint_dir": "models/checkpoints/official/baselines",
+    "fusion_checkpoint_dir": "models/checkpoints/official/fusion",
+    "fusion_checkpoint": "models/checkpoints/official/hybrid_fusion_model.joblib",
+    "final_model_dir": "models/final_official",
+    "cnn_cache_dir": "data/processed/cnn_cache_official",
+    "evaluation_dir": "reports/evaluation_official",
+    "figures_dir": "reports/figures_official"
+  },
+  "hardware": {
+    "device": "auto",
+    "batch_size": 32,
+    "num_workers": 4,
+    "use_amp": false,
+    "max_vram_gb": 6.0
+  },
+  "data": {
+    "target_column": "class_id",
+    "patient_id_column": "patient_id",
+    "image_path_column": "image_path",
+    "categorical_columns": [
+      "sex",
+      "smoke"
+    ],
+    "numerical_columns": [
+      "age",
+      "smoke_packyears"
+    ],
+    "missing_columns": [
+      "age_missing",
+      "sex_missing",
+      "smoke_missing",
+      "smoke_packyears_missing"
+    ],
+    "excluded_leakage_columns": [
+      "filename",
+      "image_path",
+      "patient_id",
+      "unique_patient_id",
+      "hospital_id",
+      "class",
+      "class_id",
+      "quality",
+      "subtype",
+      "patient_profile",
+      "split",
+      "subtype_missing",
+      "hospital_missing"
+    ]
+  },
+  "baselines": {
+    "cv_folds": 5,
+    "models": {
+      "logistic_regression": {
+        "C": 1.0,
+        "max_iter": 2000,
+        "class_weight": "balanced"
+      },
+      "decision_tree": {
+        "max_depth": 5,
+        "min_samples_leaf": 15,
+        "class_weight": "balanced"
+      },
+      "random_forest": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "gradient_boosting": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "subsample": 0.8
+      },
+      "adaboost": {
+        "n_estimators": 150,
+        "learning_rate": 0.1
+      },
+      "xgboost": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 3
+      },
+      "mlp": {
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "alpha": 0.01,
+        "max_iter": 500,
+        "early_stopping": true
+      }
+    }
+  },
+  "fusion": {
+    "top_k_baselines": 4,
+    "cv_folds": 5,
+    "pca_components": 16,
+    "selection_metric": "roc_auc",
+    "threshold_grid_min": 0.25,
+    "threshold_grid_max": 0.75,
+    "threshold_grid_step": 0.01
+  }
+}

@@ -1,0 +1,7 @@
+split,class,records
+test,COVID-19,205
+test,NORMAL,381
+train,COVID-19,853
+train,NORMAL,1690
+validation,COVID-19,175
+validation,NORMAL,353

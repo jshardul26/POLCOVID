@@ -1,0 +1,5 @@
+dataset,records,patients,covid,normal
+master,3657,1021,1233,2424
+train,2543,714,853,1690
+validation,528,153,175,353
+test,586,154,205,381

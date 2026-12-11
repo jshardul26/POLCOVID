@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Departments | Medora PulmoCare{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="page-header position-relative">
+        <img class="w-100 h-100" src="{{ url_for('static', filename='img/carousel-3.jpg') }}" alt="Clinical departments header">
+        <div class="page-header-inner py-5 px-3">
+            <div class="container">
+                <h1 id="main-content" tabindex="-1" class="display-1 mb-4 text-white animated slideInDown">Departments</h1>
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a class="text-white" href="{{ url_for('index') }}">Home</a></li>
+                        <li class="breadcrumb-item text-primary active" aria-current="page">Departments</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row align-items-end mb-5">
+            <div class="col-lg-7">
+                <p class="section-label">Clinical Specialties</p>
+                <h2 class="display-5 mb-3">Connected respiratory care across hospital units.</h2>
+            </div>
+            <div class="col-lg-5">
+                <p class="text-muted mb-0">Supporting frontline intake teams, radiology specialists, and outpatient pulmonary care with rapid chest X-ray screening.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-lungs fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Pulmonology</h3>
+                    <span>Respiratory diagnostics</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-x-ray fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Thoracic Radiology</h3>
+                    <span>Digital chest imaging</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-truck-medical fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Emergency Triage</h3>
+                    <span>Rapid intake screening</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-virus-covid fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Infectious Disease</h3>
+                    <span>Viral respiratory care</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-stethoscope fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Primary Care</h3>
+                    <span>Outpatient follow-up</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-heart-pulse fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Critical Care</h3>
+                    <span>High-risk monitoring</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-laptop-medical fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Tele-Radiology</h3>
+                    <span>Remote imaging review</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-leaf fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Preventive Health</h3>
+                    <span>Early respiratory checks</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

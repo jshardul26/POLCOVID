@@ -1,0 +1,454 @@
+{% extends "base.html" %}
+{% block title %}Medora PulmoCare | AI Chest X-Ray &amp; Respiratory Care{% endblock %}
+
+{% block content %}
+<!-- Carousel Start -->
+<div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.2s">
+    <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="w-100 hero-img-filter" src="{{ url_for('static', filename='img/carousel-1.jpg') }}" alt="Pulmonary care specialist reviewing chest radiograph">
+                <div class="carousel-caption d-flex align-items-center">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-lg-7 col-xl-6">
+                                <span class="d-inline-block rounded py-2 px-3 mb-3">Trusted Respiratory Diagnostics</span>
+                                <h1 id="main-content" tabindex="-1" class="display-1 mb-4 text-white animated slideInDown">Faster Clarity.<br>Better Care.</h1>
+                                <p class="text-white mb-5 animated slideInDown">AI-assisted chest X-ray screening designed to support timely COVID-19 triage by combining medical imaging with patient clinical context.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="#live-screening" class="btn btn-primary">Start CXR Screening <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                    <a href="{{ url_for('services_page') }}" class="btn btn-light">Explore Services</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img class="w-100 hero-img-filter" src="{{ url_for('static', filename='img/carousel-2.jpg') }}" alt="Digital chest radiography workflow">
+                <div class="carousel-caption d-flex align-items-center">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-lg-7 col-xl-6">
+                                <span class="d-inline-block rounded py-2 px-3 mb-3">Multimodal Pulmonary Assessment</span>
+                                <h2 class="display-1 mb-4 text-white animated slideInDown">Imaging Meets<br>Clinical Context.</h2>
+                                <p class="text-white mb-5 animated slideInDown">Upload standard DICOM or digital X-ray images alongside basic patient history to receive visual lung attention maps in seconds.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="{{ url_for('screening_page') }}" class="btn btn-primary">Upload Chest X-Ray <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                    <a href="{{ url_for('about_page') }}" class="btn btn-light">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img class="w-100 hero-img-filter" src="{{ url_for('static', filename='img/carousel-3.jpg') }}" alt="Hospital respiratory care team">
+                <div class="carousel-caption d-flex align-items-center">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-lg-7 col-xl-6">
+                                <span class="d-inline-block rounded py-2 px-3 mb-3">Built for Modern Clinics</span>
+                                <h2 class="display-1 mb-4 text-white animated slideInDown">Clear Insights.<br>Patient First.</h2>
+                                <p class="text-white mb-5 animated slideInDown">Helping care teams prioritize urgent respiratory cases quickly with interpretable visual heatmaps and confidence scoring.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="#live-screening" class="btn btn-primary">Try Screening Tool <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                    <a href="{{ url_for('contact_page') }}" class="btn btn-light">Contact Team</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev" aria-label="Previous slide">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#header-carousel" data-bs-slide="next" aria-label="Next slide">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+</div>
+<!-- Carousel End -->
+
+<!-- Trust Strip Start -->
+<div class="container-fluid border-bottom py-4">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-6 col-lg-3 d-flex align-items-center wow fadeIn" data-wow-delay="0.2s">
+                <span class="btn-lg-square bg-primary text-white"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></span>
+                <div class="ms-3">
+                    <p class="text-uppercase mb-1 small">Automated</p>
+                    <h2 class="h6 mb-0">CXR Screening</h2>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 d-flex align-items-center wow fadeIn" data-wow-delay="0.3s">
+                <span class="btn-lg-square bg-primary text-white"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span>
+                <div class="ms-3">
+                    <p class="text-uppercase mb-1 small">Patient</p>
+                    <h2 class="h6 mb-0">Privacy First</h2>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 d-flex align-items-center wow fadeIn" data-wow-delay="0.4s">
+                <span class="btn-lg-square bg-primary text-white"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                <div class="ms-3">
+                    <p class="text-uppercase mb-1 small">Rapid</p>
+                    <h2 class="h6 mb-0">Instant Triage</h2>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 d-flex align-items-center wow fadeIn" data-wow-delay="0.5s">
+                <span class="btn-lg-square bg-primary text-white"><i class="fa-solid fa-lungs" aria-hidden="true"></i></span>
+                <div class="ms-3">
+                    <p class="text-uppercase mb-1 small">Visual</p>
+                    <h2 class="h6 mb-0">Lung Heatmaps</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Trust Strip End -->
+
+<!-- About Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="position-relative wow fadeIn" data-wow-delay="0.2s">
+                    <img class="img-fluid rounded w-100" src="{{ url_for('static', filename='img/about.jpg') }}" alt="Clinician reviewing thoracic imaging with patient">
+                    <div class="position-absolute end-0 bottom-0 rounded bg-primary text-center text-white p-4 mb-4 me-n3">
+                        <div class="h1 text-white mb-0">24/7</div>
+                        <span>Rapid Screening Support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.4s">
+                <p class="section-label">About Medora PulmoCare</p>
+                <h2 class="display-5 mb-4">Respiratory care built around clarity and speed.</h2>
+                <p>Early assessment of respiratory infections relies on both thoracic imaging and patient clinical background. Medora PulmoCare brings both together in one streamlined screening workflow.</p>
+                <p>By highlighting key regions inside the lungs alongside a clear confidence score, our platform helps patients and care teams organize follow-up testing and clinical consultations without delay.</p>
+
+                <ul class="list-unstyled mb-4">
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Supports hospital DICOM (.dcm) and standard JPEG/PNG radiographs</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Integrates patient age, sex, and smoking history automatically</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Generates clear visual lung attention maps for review</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-check text-primary me-2" aria-hidden="true"></i>Zero retention of uploaded patient images after analysis</li>
+                </ul>
+
+                <a href="{{ url_for('about_page') }}" class="btn btn-primary">Learn About Our Approach</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+<!-- Service Start -->
+<div class="container-fluid bg-light py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5 wow fadeIn" data-wow-delay="0.2s">
+            <p class="section-label">Our Services</p>
+            <h2 class="display-5 mb-3">Focused respiratory diagnostics for every stage of triage.</h2>
+            <p class="text-muted mx-auto mb-0" style="max-width: 680px;">From instant radiograph screening to visual lung focus overlays, every tool is designed to make pulmonary assessment clear and accessible.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4">
+                        <i class="fa-solid fa-x-ray fa-2x" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h5">Chest X-Ray Screening</h3>
+                    <p>Rapid automated assessment of chest radiographs to flag patterns associated with COVID-19 pneumonia.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Start screening <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.4s">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4">
+                        <i class="fa-solid fa-lungs fa-2x" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h5">Visual Lung Attention Maps</h3>
+                    <p>Highlights the specific thoracic regions influencing the assessment so clinicians can inspect findings directly.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">View heatmap demo <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4">
+                        <i class="fa-solid fa-clipboard-user fa-2x" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h5">Clinical Risk Profiling</h3>
+                    <p>Combines patient age, sex, and smoking exposure with imaging cues for balanced screening confidence.</p>
+                    <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Try assessment <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4">
+                        <i class="fa-solid fa-file-medical fa-2x" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h5">DICOM Ready Workflow</h3>
+                    <p>Upload hospital-grade DICOM scans directly without manual conversion, alongside standard JPEG and PNG files.</p>
+                    <a href="{{ url_for('services_page') }}" class="fw-bold text-primary">Supported formats <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.4s">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4">
+                        <i class="fa-solid fa-stethoscope fa-2x" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h5">Triage Prioritization</h3>
+                    <p>Clear confidence scores and actionable follow-up guidance help clinics prioritize timely PCR confirmation.</p>
+                    <a href="{{ url_for('departments_page') }}" class="fw-bold text-primary">Explore care units <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="service-item bg-white border rounded h-100">
+                    <div class="btn-square rounded text-primary mb-4">
+                        <i class="fa-solid fa-user-shield fa-2x" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h5">Private Processing</h3>
+                    <p>Uploaded radiographs are analyzed in memory and immediately discarded with zero long-term storage.</p>
+                    <a href="{{ url_for('about_page') }}" class="fw-bold text-primary">Privacy standard <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Service End -->
+
+<!-- Department Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row align-items-end mb-5 wow fadeIn" data-wow-delay="0.2s">
+            <div class="col-lg-7">
+                <p class="section-label">Clinical Specialties</p>
+                <h2 class="display-5 mb-3">Built to support care teams across departments.</h2>
+            </div>
+            <div class="col-lg-5">
+                <p class="text-muted mb-0">Connecting rapid imaging screening with outpatient clinics, emergency triage, and specialized pulmonary care.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.2s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-lungs fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Pulmonology</h3>
+                    <span>Respiratory diagnostics</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-x-ray fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Thoracic Radiology</h3>
+                    <span>Digital chest imaging</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-truck-medical fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Emergency Triage</h3>
+                    <span>Rapid intake screening</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-virus-covid fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Infectious Disease</h3>
+                    <span>Viral respiratory care</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.2s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-stethoscope fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Primary Care</h3>
+                    <span>Outpatient follow-up</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-heart-pulse fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Critical Care</h3>
+                    <span>High-risk monitoring</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-laptop-medical fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Tele-Radiology</h3>
+                    <span>Remote imaging review</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                <div class="department-item bg-light border rounded h-100">
+                    <i class="fa-solid fa-leaf fa-2x text-primary mb-4" aria-hidden="true"></i>
+                    <h3 class="h5">Preventive Health</h3>
+                    <span>Early respiratory checks</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Department End -->
+
+<!-- Screening Workbench Start (Adapted from Medora Appointment Section) -->
+<section id="live-screening" class="container-fluid appointment bg-dark py-5">
+    <div class="container py-5">
+        {% include "partials/workbench.html" %}
+    </div>
+</section>
+<!-- Screening Workbench End -->
+
+<!-- Feature Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.2s">
+                <p class="section-label">Why Choose Us</p>
+                <h2 class="display-5 mb-3">A clearer screening experience, from upload to review.</h2>
+                <p class="mb-0">We built Medora PulmoCare so clinicians and patients never have to wait on confusing reports—delivering clear probabilities, visual lung overlays, and straightforward next steps.</p>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.4s">
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary text-white fw-bold">01</div>
+                    <div class="ms-3">
+                        <h3 class="h5">Clear communication</h3>
+                        <p class="mb-0">Plain-language screening summaries paired with intuitive risk indicators.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary text-white fw-bold">02</div>
+                    <div class="ms-3">
+                        <h3 class="h5">Imaging + clinical context</h3>
+                        <p class="mb-0">Evaluates both chest X-ray features and patient demographics together.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary text-white fw-bold">03</div>
+                    <div class="ms-3">
+                        <h3 class="h5">Transparent visual focus</h3>
+                        <p class="mb-0">Displays lung attention heatmaps alongside every automated assessment.</p>
+                    </div>
+                </div>
+                <div class="d-flex">
+                    <div class="flex-shrink-0 btn-lg-square bg-primary text-white fw-bold">04</div>
+                    <div class="ms-3">
+                        <h3 class="h5">Respectful &amp; private</h3>
+                        <p class="mb-0">Zero image storage—radiographs are discarded immediately after scoring.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Feature End -->
+
+<!-- Testimonial Start -->
+<div class="container-fluid bg-light py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5 wow fadeIn" data-wow-delay="0.2s">
+            <p class="section-label">Clinical Feedback</p>
+            <h2 class="display-5 mb-3">Trusted by respiratory care teams.</h2>
+            <p class="text-muted mx-auto mb-0" style="max-width: 680px;">Designed with physicians and radiology workflows in mind to keep screening fast, transparent, and easy to interpret.</p>
+        </div>
+        <div id="testimonialCarousel" class="carousel slide wow fadeIn" data-wow-delay="0.4s" data-bs-ride="carousel" data-bs-interval="6000">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="mx-auto text-center" style="max-width: 800px;">
+                        <i class="fa-solid fa-quote-left fa-3x text-primary mb-4" aria-hidden="true"></i>
+                        <blockquote class="fs-3 text-dark">“Having the lung attention heatmap right beside the X-ray makes it easy to review borderline cases quickly during busy triage hours.”</blockquote>
+                        <img class="rounded mb-3" src="{{ url_for('static', filename='img/testimonial-1.jpg') }}" width="60" height="60" alt="Dr. Elena Novak portrait">
+                        <h3 class="h5">Dr. Elena Novak</h3>
+                        <span>Pulmonary Medicine Specialist</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="mx-auto text-center" style="max-width: 800px;">
+                        <i class="fa-solid fa-quote-left fa-3x text-primary mb-4" aria-hidden="true"></i>
+                        <blockquote class="fs-3 text-dark">“Direct DICOM upload combined with simple patient age and smoking fields saves our intake staff valuable time before lab results arrive.”</blockquote>
+                        <img class="rounded mb-3" src="{{ url_for('static', filename='img/testimonial-2.jpg') }}" width="60" height="60" alt="Dr. Marcus Reed portrait">
+                        <h3 class="h5">Dr. Marcus Reed</h3>
+                        <span>Emergency Triage Lead</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="mx-auto text-center" style="max-width: 800px;">
+                        <i class="fa-solid fa-quote-left fa-3x text-primary mb-4" aria-hidden="true"></i>
+                        <blockquote class="fs-3 text-dark">“Clear, non-alarmist summaries help patients understand next steps and prepare for confirmatory testing with their physician.”</blockquote>
+                        <img class="rounded mb-3" src="{{ url_for('static', filename='img/testimonial-3.jpg') }}" width="60" height="60" alt="Nurse Priya Sharma portrait">
+                        <h3 class="h5">Priya Sharma, RN</h3>
+                        <span>Respiratory Care Coordinator</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial">
+                <span class="fa fa-arrow-left fa-2x text-primary" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next testimonial">
+                <span class="fa fa-arrow-right fa-2x text-primary" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+<!-- Health Journal Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row align-items-end mb-5 wow fadeIn" data-wow-delay="0.2s">
+            <div class="col-lg-7">
+                <p class="section-label">Patient Resources</p>
+                <h2 class="display-5 mb-3">Helpful guidance for respiratory wellness.</h2>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+                <a href="{{ url_for('screening_page') }}" class="btn btn-primary">Go to Screening</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <div class="blog-item h-100">
+                    <div class="overflow-hidden rounded-top">
+                        <img class="img-fluid w-100" src="{{ url_for('static', filename='img/blog-1.jpg') }}" alt="Understanding chest X-ray screening">
+                    </div>
+                    <div class="blog-body border border-top-0 rounded-bottom">
+                        <p class="small fw-bold text-primary">Imaging | Guide</p>
+                        <h3 class="h5 lh-base">What a Chest X-Ray Shows During Respiratory Infections</h3>
+                        <p>Learn how clinicians look for pulmonary patterns alongside symptoms and laboratory tests.</p>
+                        <a href="{{ url_for('services_page') }}" class="fw-bold text-primary">Explore Services <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.4s">
+                <div class="blog-item h-100">
+                    <div class="overflow-hidden rounded-top">
+                        <img class="img-fluid w-100" src="{{ url_for('static', filename='img/blog-2.jpg') }}" alt="Preparing for a respiratory consultation">
+                    </div>
+                    <div class="blog-body border border-top-0 rounded-bottom">
+                        <p class="small fw-bold text-primary">Care Prep | Checklist</p>
+                        <h3 class="h5 lh-base">Preparing Clinical History for Your Doctor Visit</h3>
+                        <p>Why sharing age, smoking history, and symptom onset helps doctors interpret imaging accurately.</p>
+                        <a href="{{ url_for('screening_page') }}" class="fw-bold text-primary">Start Screening <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="blog-item h-100">
+                    <div class="overflow-hidden rounded-top">
+                        <img class="img-fluid w-100" src="{{ url_for('static', filename='img/blog-3.jpg') }}" alt="When to seek urgent respiratory care">
+                    </div>
+                    <div class="blog-body border border-top-0 rounded-bottom">
+                        <p class="small fw-bold text-primary">Prevention | Wellness</p>
+                        <h3 class="h5 lh-base">When to Follow Up with Confirmatory RT-PCR Testing</h3>
+                        <p>Understanding how rapid AI screening fits alongside standard diagnostic testing and medical care.</p>
+                        <a href="{{ url_for('contact_page') }}" class="fw-bold text-primary">Contact Team <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Health Journal End -->
+{% endblock %}

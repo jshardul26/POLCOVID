@@ -1,0 +1,10 @@
+split,sex,records
+test,Female,148
+test,Male,176
+test,Unknown,262
+train,Female,721
+train,Male,737
+train,Unknown,1085
+validation,Female,147
+validation,Male,132
+validation,Unknown,249

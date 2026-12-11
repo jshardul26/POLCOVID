@@ -1,0 +1,10 @@
+column,missing_values
+patient_id,0
+hospital_id,0
+sex,0
+age,0
+smoke,0
+smoke_packyears,0
+class,0
+quality,0
+subtype,0
